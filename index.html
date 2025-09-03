@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energia Limpa e Acessível - Futuro Sustentável</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #2c3e50;
+      overflow-x: hidden;
+    }
+
+    /* Animações */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(-45deg, #00d4aa, #00a8cc, #667eea, #764ba2);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: fadeInUp 1s ease-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      font-weight: 300;
+      opacity: 0.9;
+      animation: fadeInUp 1s ease-out 0.2s both;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Navegação */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    nav a {
+      color: #2c3e50;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00d4aa, #00a8cc);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Seções */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-alt {
+      background: linear-gradient(135deg, #f8fffe 0%, #f0f9ff 100%);
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, #00d4aa, #00a8cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #00d4aa, #00a8cc);
+      border-radius: 2px;
+    }
+
+    /* Lista de benefícios */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .benefit-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 212, 170, 0.1);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .benefit-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #00d4aa, #00a8cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Lista de energias */
+    .energy-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      list-style: none;
+      padding: 0;
+      margin-top: 2rem;
+    }
+
+    .energy-list li {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 212, 170, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .energy-list li::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #00d4aa, #00a8cc);
+    }
+
+    .energy-list li:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .energy-list img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 1rem;
+      border-radius: 50%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      transition: all 0.3s ease;
+    }
+
+    .energy-list li:hover img {
+      animation: float 2s ease-in-out infinite;
+    }
+
+    .energy-list strong {
+      display: block;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #2c3e50;
+    }
+
+    .energy-list p {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    /* Seção de custo-benefício */
+    .cost-benefit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 30px;
+      padding: 3rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cost-benefit::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .cost-benefit h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cost-benefit p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #00d4aa, #00a8cc);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta h3 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .cta p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      background: white;
+      color: #00d4aa;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #00d4aa;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a202c;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h4 {
+      margin-bottom: 1rem;
+      color: #00d4aa;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #00d4aa, #00a8cc);
+      color: white;
+      text-align: center;
+      line-height: 40px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 212, 170, 0.4);
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      section {
+        padding: 2rem 1rem;
+      }
+      
+      h2 {
+        font-size: 2rem;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+
+    /* Scroll suave */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Animações de entrada */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Energia Limpa e Acessível</h1>
+    <p>O futuro sustentável começa hoje</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#beneficios">Benefícios</a></li>
+      <li><a href="#tipos">Tipos</a></li>
+      <li><a href="#brasil">Brasil</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <section id="beneficios">
+    <h2>Por que escolher energia limpa?</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3>Reduz Poluição</h3>
+        <p>Diminui drasticamente a emissão de gases poluentes, contribuindo para um ar mais limpo e saudável.</p>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">
+          <i class="fas fa-globe-americas"></i>
+        </div>
+        <h3>Combate Mudanças Climáticas</h3>
+        <p>Essencial na luta contra o aquecimento global e preservação do meio ambiente.</p>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <h3>Melhora Qualidade de Vida</h3>
+        <p>Promove saúde pública e bem-estar das comunidades através de energia mais limpa.</p>
+      </div>
+      <div class="benefit-card fade-in">
+        <div class="benefit-icon">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <h3>Gera Empregos Verdes</h3>
+        <p>Cria oportunidades de trabalho sustentáveis e impulsiona a inovação tecnológica.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="cost-benefit">
+      <h3><i class="fas fa-chart-line"></i> Custo-Benefício Excepcional</h3>
+      <p>
+        A energia limpa vem se tornando cada vez mais acessível. Apesar do investimento inicial em tecnologias como painéis solares ou turbinas eólicas, 
+        o retorno a médio e longo prazo é extremamente positivo. Os custos de manutenção são baixos e a conta de energia pode cair em até <strong>90%</strong>, 
+        gerando economia significativa ao longo dos anos.
+      </p>
+    </div>
+  </section>
+
+  <section id="tipos">
+    <h2>Tipos de Energia Limpa</h2>
+    <ul class="energy-list">
+      <li class="fade-in">
+        <img src="./placa-solar.jpg" alt="Energia Solar">
+        <strong>Solar</strong>
+        <p>Utiliza a radiação do sol para gerar energia elétrica através de painéis fotovoltaicos.</p>
+      </li>
+      <li class="fade-in">
+        <img src="./eolica.png" alt="Energia Eólica">
+        <strong>Eólica</strong>
+        <p>Aproveita a força dos ventos para produzir eletricidade de forma limpa e renovável.</p>
+      </li>
+      <li class="fade-in">
+        <img src="./Hidrelétrica.png" alt="Energia Hidrelétrica">
+        <strong>Hidrelétrica</strong>
+        <p>Gera energia a partir da força da água, uma das fontes mais tradicionais do Brasil.</p>
+      </li>
+      <li class="fade-in">
+        <img src="./bio.png" alt="Biomassa">
+        <strong>Biomassa</strong>
+        <p>Utiliza resíduos orgânicos como fonte energética, promovendo economia circular.</p>
+      </li>
+      <li class="fade-in">
+        <img src="./geotermica.png" alt="Energia Geotérmica">
+        <strong>Geotérmica</strong>
+        <p>Aproveita o calor interno da Terra para gerar energia de forma sustentável.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="brasil" class="section-alt">
+    <h2>Energia Limpa no Brasil</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+      <div class="fade-in" style="background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <h3 style="color: #00d4aa; margin-bottom: 1rem;"><i class="fas fa-trophy"></i> Liderança Mundial</h3>
+        <p>O Brasil é um dos líderes mundiais no uso de energias renováveis. Mais de <strong>80%</strong> da eletricidade gerada no país vem de fontes limpas, principalmente hidrelétricas.</p>
+      </div>
+      <div class="fade-in" style="background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <h3 style="color: #00d4aa; margin-bottom: 1rem;"><i class="fas fa-chart-line"></i> Crescimento Acelerado</h3>
+        <p>Nos últimos anos, a energia solar e eólica cresceram de forma acelerada, tornando-se alternativas cada vez mais acessíveis para residências e empresas.</p>
+      </div>
+      <div class="fade-in" style="background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <h3 style="color: #00d4aa; margin-bottom: 1rem;"><i class="fas fa-map-marked-alt"></i> Grande Potencial</h3>
+        <p>O país possui grande potencial para expandir sua matriz energética limpa, aproveitando sua geografia privilegiada, clima favorável e rica biodiversidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="cta-content">
+      <h3>Invista no Futuro do Planeta</h3>
+      <p>Reduza seus custos e contribua para um mundo mais sustentável. Descubra como implementar energia limpa na sua vida!</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn">Começar Agora</a>
+        <a href="#" class="btn btn-secondary">Saiba Mais</a>
+      </div>
+    </div>
+  </div>
+
+  <footer id="contato">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Energia Sustentável</h4>
+        <p>Promovendo um futuro mais limpo e sustentável através de soluções energéticas inovadoras.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Links Úteis</h4>
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: 0.5rem;"><a href="#beneficios" style="color: #cbd5e0; text-decoration: none;">Benefícios</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#tipos" style="color: #cbd5e0; text-decoration: none;">Tipos de Energia</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#brasil" style="color: #cbd5e0; text-decoration: none;">Energia no Brasil</a></li>
+          <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #cbd5e0; text-decoration: none;">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contato</h4>
+        <p><i class="fas fa-envelope"></i> contato@energiasustentavel.com</p>
+        <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+        <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP - Brasil</p>
+      </div>
+    </div>
+    <p>&copy; 2025 Energia Sustentável - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    // Animações de entrada
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll para navegação
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Efeito parallax no header
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const header = document.querySelector('header');
+      if (header) {
+        header.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+    });
+  </script>
+</body>
+</html>
